@@ -1,3 +1,4 @@
+import os
 import logging
 import yfinance as yf
 import pandas_ta as ta
@@ -123,12 +124,12 @@ async def help_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await update.message.reply_text("Send /analyze followed by ticker (e.g. GC=F, EURUSD=X, AAPL)")
 
 def main():
-    TOKEN = "YOUR_BOT_TOKEN_HERE"   # ← Replace with real token
+    TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
     app = Application.builder().token(TOKEN).build()
     
     login_handler = ConversationHandler(
         entry_points=[CommandHandler('login', login_start)],
-        states={PASSWORD: [MessageHandler(filters.TEXT & \~filters.COMMAND, login_password)]},
+        states={PASSWORD: [MessageHandler(filters.TEXT & ~filters.COMMAND, login_password)]},
         fallbacks=[],
     )
     
